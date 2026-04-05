@@ -71,6 +71,9 @@ NSString *__iCloudsDriveDocumentsPath = nil;
 
     NSFileManager *fm = [NSFileManager defaultManager];
     NSString *path = [fm containerURLForSecurityApplicationGroupIdentifier:groupID].path;
+    if (path == nil) {
+      path = [self documentsPath];
+    }
     __groupContainerPath = path;
   }
   return __groupContainerPath;

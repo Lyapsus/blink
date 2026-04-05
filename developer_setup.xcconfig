@@ -1,0 +1,20 @@
+// Local personal-build configuration.
+TEAM_ID = HDDK5B59N7
+
+BUNDLE_ID = com.yakov.blinkdev
+GROUP_ID = com.yakov.blinkdev
+
+CLOUD_ID = com.yakov.blinkdev
+
+KEYCHAIN_ID1 = com.yakov.blinkdev
+
+SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug] = BLINK_PUBLISHING_OPTION_DEVELOPER
+SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Release] = BLINK_PUBLISHING_OPTION_TESTFLIGHT
+
+BLINK_MIGRATION_SCHEME = blinkv15
+
+WHATS_NEW_URL = http:/$()/localhost/whats-new
+CONVERSION_OPPORTUNITY_URL = http:/$()/localhost/conversionOpportunity
+WHATS_NEW_GITHUB_URL = http:/$()/localhost/conversionOpportunity
+
+BLINK_APP_FONT = JetBrains Mono

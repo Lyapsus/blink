@@ -38,6 +38,13 @@ class MigrationFileProviderReplicatedExtension: MigrationStep {
   var version: Int { get { 1810 } }
 
   func execute() throws {
+    // Personal-team builds may run without the app-group entitlement. In that
+    // case BlinkPaths falls back to the Documents sandbox and File Provider
+    // storage APIs are unavailable.
+    guard BlinkPaths.groupContainerPath() != BlinkPaths.documentsPath() else {
+      return
+    }
+
     // Replace old FileProvider extension items with the new FileProvider Replicated Extension
     for host in BKHosts.allHosts() {
       guard let json = host.fpDomainsJSON, !json.isEmpty
