@@ -213,6 +213,11 @@ static int __sizeOfIncompleteSequenceAtTheEnd(const char *buffer, size_t len) {
   }
   
   // Cook
+  if ([input isEqualToString:ctrlD] && _shellPromptActive) {
+    // At shell prompt: let JS decide (empty buffer → exit, non-empty → delete char)
+    [self.view processKB:input];
+    return;
+  }
   if ([input isEqualToString:ctrlC] || [input isEqualToString:ctrlD]) {
     // [self closeReadline];
 
@@ -309,6 +314,7 @@ static int __sizeOfIncompleteSequenceAtTheEnd(const char *buffer, size_t len) {
   [self closeReadline];
 
   _rawMode = NO;
+  _shellPromptActive = shell;
   
   
   NSDictionary *dict = @{
@@ -334,6 +340,7 @@ static int __sizeOfIncompleteSequenceAtTheEnd(const char *buffer, size_t len) {
 }
 
 - (void)closeReadline {
+  _shellPromptActive = NO;
   if (_readlineSema) {
     _readlineResult = nil;
     dispatch_semaphore_signal(_readlineSema);
@@ -471,6 +478,12 @@ static int __sizeOfIncompleteSequenceAtTheEnd(const char *buffer, size_t len) {
 - (void)viewSendString:(NSString *)data
 {
   [self write:data];
+}
+
+- (void)viewSendEOF
+{
+  [self _EOT];
+  [self.delegate handleControl:@"\x04"];
 }
 
 - (void)viewSubmitLine:(NSString *)line {

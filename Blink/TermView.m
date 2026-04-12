@@ -578,7 +578,8 @@ struct winsize __winSizeFromJSON(NSDictionary *json) {
     [[NSNotificationCenter defaultCenter] postNotificationName:TermViewBrowserReadyNotificationKey object:self];
   } else if ([operation isEqualToString:@"ring-bell"]) {
     [_device viewDidReceiveBellRing];
-    
+  } else if ([operation isEqualToString:@"eof"]) {
+    [_device viewSendEOF];
   }
 }
 

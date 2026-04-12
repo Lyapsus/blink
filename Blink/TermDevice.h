@@ -75,6 +75,7 @@
 @property (nonatomic) BOOL autoCR;
 @property (nonatomic) BOOL secureTextEntry;
 @property (nonatomic) BOOL shouldBlockFirstResponder;
+@property (nonatomic) BOOL shellPromptActive;
 @property (nonatomic) NSInteger rows;
 @property (nonatomic) NSInteger cols;
 

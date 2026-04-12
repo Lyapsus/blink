@@ -454,9 +454,13 @@
       }
       return;
     }
+  } else if ([control isEqualToString:ctrlD]) {
+    // At blink> prompt: Ctrl+D = EOF = exit (standard shell behavior)
+    dispatch_async(dispatch_get_main_queue(), ^{
+      [self.delegate sessionFinished];
+    });
+    return;
   }
-
-  return;
 }
 
 - (void)setActiveSession {

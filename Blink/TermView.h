@@ -55,6 +55,7 @@ extern NSString * TermViewBrowserReadyNotificationKey;
 - (void)viewNotify:(NSDictionary *)data;
 - (void)viewSelectionChanged;
 - (void)viewDidReceiveBellRing;
+- (void)viewSendEOF;
 
 @end
 

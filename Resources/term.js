@@ -135,6 +135,16 @@ function term_setup(accessibilityEnabled) {
     t.keyboard.characterEncoding = 'raw'; // we are UTF8. Fix for #507
     t.uninstallKeyboard();
     
+    // Ctrl+D (EOF) at empty prompt exits the shell; non-empty does delete-char
+    var originalProcessInput = t.prompt.processInput.bind(t.prompt);
+    t.prompt.processInput = function(str) {
+      if (str === '\x04' && t.prompt._value.length === 0) {
+        _postMessage('eof', {});
+        return;
+      }
+      originalProcessInput(str);
+    };
+
     _postMessage('terminalReady', {size, bgColor});
 
     if (window.KeystrokeVisualizer) {
